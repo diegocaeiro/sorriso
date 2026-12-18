@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para sacarche un sorriso &lt;3</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<!-- Fuera de los buscadores: la dirección solo la conoce quien la recibe. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- Vista previa al compartir el enlace (WhatsApp, Telegram...).
+     Sitio: https://diegocaeiro.github.io/sorriso/ -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Para sacarche un sorriso <3">
+<meta property="og:description" content="Cinco cancións cas que é imposible estar triste. Toca e revela os discos :p">
+<meta property="og:url" content="https://diegocaeiro.github.io/sorriso/">
+<meta property="og:image" content="https://diegocaeiro.github.io/sorriso/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Una estantería de cinco carcasas de CD numeradas en una página web. La canción está oculta: al tocar una carcasa el disco sale deslizándose y girando, la portada del álbum aparece en la carcasa y debajo se leen el título, el artista y un enlace para escucharla. Es un regalo de cinco canciones para los días tristes, con aire de tienda de discos de los noventa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Karla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Estante de cinco carcasas cerradas; al tocar una sale el disco y la carátula revela la canción. */
+  :root {
+    --ink: #120d1c;          /* fondo, noche de cuarto */
+    --ink-2: #1d1630;        /* carcasa */
+    --paper: #f3ecdf;        /* texto claro, papel de libreto */
+    --paper-dim: #b6aec6;
+    --accent: #ff7a59;       /* naranja de carátula */
+    --accent-2: #6fe3c4;     /* verde menta, segundo acento */
+    --edge: rgba(243,236,223,.14);
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(120% 70% at 50% 0%, #241a3d 0%, var(--ink) 58%),
+      var(--ink);
+    color: var(--paper);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+  }
+  header { margin-bottom: 34px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(32px, 9vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -.02em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  .intro {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--paper-dim);
+  }
+  .intro em { color: var(--paper); font-style: italic; }
+
+  .shelf { display: flex; flex-direction: column; gap: 18px; margin-top: 34px; }
+
+  .item {
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    background: rgba(255,255,255,.025);
+    overflow: hidden;
+  }
+  .item.open { border-color: rgba(255,122,89,.45); background: rgba(255,122,89,.05); }
+
+  /* --- carcasa + disco --- */
+  .stage {
+    position: relative;
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .stage:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -4px; }
+
+  /* El área reserva sitio a la derecha para el disco cuando sale, y así no tapa el texto. */
+  .case-area { position: relative; width: 214px; height: 132px; flex: none; }
+
+  .disc {
+    position: absolute;
+    top: 50%; left: 6px;
+    width: 120px; height: 120px;
+    margin-top: -60px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--ink) 0 11%, rgba(243,236,223,.85) 11% 15%, transparent 15.5%),
+      conic-gradient(from 0deg,
+        #ff7a59, #ffd166, #6fe3c4, #6aa7ff, #c08cff, #ff7a9e, #ff7a59);
+    box-shadow: 0 6px 18px rgba(0,0,0,.5);
+    transition: transform .62s cubic-bezier(.22,.9,.26,1);
+    z-index: 1;
+  }
+  .disc::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), transparent 42%);
+    mix-blend-mode: screen;
+  }
+  .item.open .disc { transform: translateX(78px) rotate(380deg); }
+
+  .case {
+    position: absolute;
+    top: 0; left: 0;
+    width: 132px; height: 132px;
+    border-radius: 4px 9px 9px 4px;
+    background: linear-gradient(145deg, var(--c1), var(--c2));
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.16),
+      0 10px 24px rgba(0,0,0,.45);
+    z-index: 2;
+    padding: 12px 12px 10px 16px;
+    overflow: hidden;
+  }
+  .case::before { /* lomo */
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0; width: 9px;
+    background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(255,255,255,.10));
+    z-index: 3;
+  }
+  .case::after { /* brillo del plástico */
+    content: "";
+    position: absolute; top: -40%; left: -30%; width: 70%; height: 180%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+    transform: rotate(14deg);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .case .art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .5s ease .14s;
+    z-index: 0;
+  }
+  .item.open .case .art { opacity: 1; }
+  .case .num {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 40px;
+    line-height: .85;
+    color: rgba(18,13,28,.72);
+    letter-spacing: -.04em;
+    transition: opacity .32s ease;
+  }
+  .item.open .case .num { opacity: 0; }
+
+  .meta { min-width: 0; flex: 1; }
+  .meta .song, .meta .artist { display: none; }
+  .item.open .meta .song, .item.open .meta .artist { display: block; }
+  .item.open .meta .teaser { display: none; }
+  .meta .teaser {
+    display: block;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--paper-dim);
+  }
+  .meta .song {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.12;
+    letter-spacing: -.01em;
+    margin: 0 0 3px;
+  }
+  .meta .artist { color: var(--paper-dim); font-size: 15px; }
+  .meta .hint {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .item.open .meta .hint { color: var(--accent-2); }
+
+  /* --- ficha --- */
+  .liner {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .45s ease;
+  }
+  .item.open .liner { grid-template-rows: 1fr; }
+  .liner > div { overflow: hidden; }
+  .liner-inner { padding: 0 18px 18px; }
+  .liner p { margin: 0 0 14px; color: var(--paper); }
+  .listen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #1a0f0a;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .listen:hover { background: #ff9377; }
+  .listen:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  @media (max-width: 400px) {
+    .case-area { width: 172px; height: 112px; }
+    .case { width: 112px; height: 112px; }
+    .disc { width: 102px; height: 102px; margin-top: -51px; }
+    .item.open .disc { transform: translateX(58px) rotate(380deg); }
+    .case .num { font-size: 32px; }
+    .stage { gap: 12px; padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .disc, .liner, .case .art, .case .num { transition: none; }
+    .item.open .disc { transform: translateX(78px); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Cinco discos</p>
+    <h1>Para alegrarte, da mellor forma posible, escoitando música</h1>
+    <p class="intro">Cinco cancións cas que é imposible estar triste, <em>toca e revela os discos :p</em></p>
+  </header>
+
+  <div class="shelf" id="shelf"></div>
+
+</div>
+
+<script>
+  // Edita aquí las canciones: una entrada por carcasa.
+  const DISCOS = [
+    {
+      song: "Sir Duke",
+      artist: "Stevie Wonder",
+      note: "top cancións que existen máis alegres, que falan precisamente de iso, é perfecta",
+      cover: "cover3.jpg",
+      c1: "#b7f5c9", c2: "#36c79a",
+      url: "https://open.spotify.com/track/4pNiE4LCVV74vfIBaUHm1b"
+    },
+    {
+      song: "Fuera del Barrio",
+      artist: "Agorazein",
+      note: "se a teño de tono de chamada é por algo!",
+      cover: "cover5.jpg",
+      c1: "#ffe9a8", c2: "#c9a227",
+      url: "https://open.spotify.com/search/agorazein%20fuera%20del%20barrio"
+    },
+    {
+      song: "3 Nights",
+      artist: "Dominic Fike",
+      note: "pouco que dicir, mola un montón, dedicada de min para ti",
+      cover: "cover4.jpg",
+      c1: "#ffc8f0", c2: "#e2569b",
+      url: "https://open.spotify.com/search/dominic%20fike%203%20nights"
+    },
+    {
+      song: "DROGA",
+      artist: "Mora, C. Tangana",
+      note: "canción de descanso dos meus exames de terceiro de carreira, iso o di todo",
+      cover: "cover2.jpg",
+      c1: "#8fd3ff", c2: "#6a7bff",
+      url: "https://open.spotify.com/track/18D0Za12EKUYklBQaJlaDP"
+    },
+    {
+      song: "Camino de Tu Ombligo",
+      artist: "Rupatrupa",
+      note: "rupatrupa, como non podía ser doutra forma, non era a intención pero volvéndoa a escoitar tamén penso en ti; vaia, que non ía disto a cousa, pero espero que sume ao concepto de música para poñerche contenta e non ao contrario!",
+      cover: "cover1.jpg",
+      c1: "#ffb347", c2: "#ff6f61",
+      url: "https://open.spotify.com/track/6QmB4AW4l5495Ta1tJvRsw"
+    }
+  ];
+
+  const shelf = document.getElementById("shelf");
+
+  DISCOS.forEach((d, i) => {
+    const n = "0" + (i + 1);
+    const item = document.createElement("article");
+    item.className = "item";
+    item.innerHTML = `
+      <button class="stage" type="button" aria-expanded="false" id="btn-${i}" aria-controls="liner-${i}">
+        <span class="case-area">
+          <span class="disc" aria-hidden="true"></span>
+          <span class="case" style="--c1:${d.c1};--c2:${d.c2}">
+            <img class="art" src="${d.cover}" alt="" loading="lazy">
+            <span class="num">${n}</span>
+          </span>
+        </span>
+        <span class="meta">
+          <span class="teaser">Disco ${n}</span>
+          <span class="song">${d.song}</span>
+          <span class="artist">${d.artist}</span>
+          <span class="hint">Tocar para abrir</span>
+        </span>
+      </button>
+      <div class="liner" id="liner-${i}" role="region" aria-labelledby="btn-${i}">
+        <div><div class="liner-inner">
+          <p>${d.note}</p>
+          <a class="listen" href="${d.url}" target="_blank" rel="noopener">Escuchar &rarr;</a>
+        </div></div>
+      </div>`;
+    const btn = item.querySelector(".stage");
+    const hint = item.querySelector(".hint");
+    btn.addEventListener("click", () => {
+      const open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      hint.textContent = open ? "Disco fuera" : "Tocar para abrir";
+    });
+    shelf.appendChild(item);
+  });
+</script>
+</body>
+</html>
